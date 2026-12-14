@@ -1,6 +1,7 @@
 -- ============================================================
--- STNT — Paiements en ligne (CinetPay)
--- Mixx By Yas (Togocom) · Flooz (Moov Africa) · Cartes bancaires
+-- STNT — Paiements en ligne (PayGate Global)
+-- Mixx By Yas (Togocom) · Flooz (Moov Africa)
+-- (Cartes bancaires prévues en V2 via CinetPay)
 -- À exécuter dans : Supabase → SQL Editor → New query → Run
 -- Webmaster : Ing. BODJONA Bataka Pignanti
 -- ============================================================
@@ -13,15 +14,15 @@
 -- ------------------------------------------------------------
 create table if not exists public.paiements (
   id                 uuid primary key default gen_random_uuid(),
-  -- notre référence, envoyée à CinetPay (transaction_id)
+  -- notre référence, envoyée au prestataire de paiement (transaction_id)
   transaction_id     text unique not null,
   type_paiement      text not null
                        check (type_paiement in ('adhesion','cotisation','mutuelle','tontine','don')),
   montant            numeric not null check (montant > 0),
   devise             text not null default 'XOF',
-  -- canal réel, renseigné après confirmation par CinetPay
+  -- canal réel, renseigné après confirmation par le prestataire de paiement
   canal              text check (canal in ('mixx','flooz','carte','autre')),
-  operateur          text,                    -- libellé brut renvoyé par CinetPay
+  operateur          text,                    -- libellé brut renvoyé par le prestataire de paiement
   statut             text not null default 'en_attente'
                        check (statut in ('en_attente','paye','echoue','annule')),
   -- coordonnées du payeur
@@ -33,8 +34,8 @@ create table if not exists public.paiements (
   -- rattachements optionnels
   membre_id          uuid references public.membres(id) on delete set null,
   campagne_id        uuid references public.caisse_campagnes(id) on delete set null,
-  -- retours CinetPay
-  cpm_trans_id       text,
+  -- retours du prestataire de paiement
+  cpm_trans_id       text,                    -- identifiant de transaction côté prestataire
   paye_le            timestamptz,
   created_at         timestamptz not null default now()
 );
@@ -79,6 +80,6 @@ alter table public.caisse_dons
 -- ============================================================
 -- FIN. Pense ensuite à déployer les Edge Functions :
 --   paiement-init, paiement-notify, paiement-statut
--- et à poser les secrets CINETPAY_API_KEY et CINETPAY_SITE_ID.
+-- et à poser le secret PAYGATE_AUTH_TOKEN.
 -- Voir supabase/PAIEMENTS.md
 -- ============================================================
