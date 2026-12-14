@@ -22,7 +22,7 @@ togolaise n° 2019-014 sur la protection des données personnelles.
 | Brique | Choix retenu |
 |--------|--------------|
 | Frontend | Site statique **HTML / CSS / JS** (sans framework), thème sombre |
-| Hébergement | **GitHub Pages**, domaine **stnt-togo.org**, HTTPS forcé |
+| Hébergement | **Netlify** (déploiement continu, `netlify.toml`), domaine **stnt-togo.org**, HTTPS forcé ; image **Docker/nginx** fournie pour l'auto-hébergement |
 | Backend / Base / Auth / Storage | **Supabase** (PostgreSQL + RLS) + **Edge Functions** (Deno/TypeScript) |
 | Authentification membres | **Supabase Auth** (email + mot de passe) |
 | Paiement (V1) | **PayGate Global** — page hébergée, Mixx By Yas & Flooz (mobile money) |
@@ -31,7 +31,7 @@ togolaise n° 2019-014 sur la protection des données personnelles.
 | Bibliothèque | Bucket **privé** Supabase + Edge Function (code d'accès, liens signés) |
 | Galerie | Mode dépôt (médias dans `assets/`) |
 | Administration | Console **Swagger** (`/admin/`) pour piloter les Edge Functions |
-| Déploiement | `git push` → reconstruction GitHub Pages automatique |
+| Déploiement | `git push` → redéploiement Netlify automatique |
 
 > Choix d'ingénierie : un socle statique + Supabase plutôt qu'un framework lourd,
 > pour un coût d'hébergement quasi nul, une maintenance simple et une souveraineté
@@ -89,7 +89,7 @@ togolaise n° 2019-014 sur la protection des données personnelles.
 - **Row Level Security (RLS)** sur toutes les tables ; les données sensibles ne sont accessibles que via Edge Functions (clé service côté serveur).
 - **Secrets serveur uniquement** (jeton PayGate, codes d'accès) : jamais dans le site ni le dépôt.
 - **Secret du vote** garanti par la séparation émargement / bulletin.
-- **HTTPS** partout (Let's Encrypt via GitHub Pages).
+- **HTTPS** partout (Let's Encrypt via Netlify).
 - **Loi 2019-014** : consentement explicite, cartographie anonymisée, validation humaine (SG) des inscriptions.
 
 ---
@@ -111,7 +111,7 @@ togolaise n° 2019-014 sur la protection des données personnelles.
 ## 6. Coûts
 
 **Récurrents (V1) :**
-- Hébergement site : **GitHub Pages — gratuit**.
+- Hébergement site : **Netlify — offre gratuite** (suffisante pour un site statique).
 - Domaine `stnt-togo.org` : déjà acquis (~quelques milliers de FCFA/an).
 - Supabase : **Free** (suffisant au démarrage) ou **Pro** (~25 $/mois) selon le volume.
 - PayGate : commission par transaction (pas d'abonnement).
