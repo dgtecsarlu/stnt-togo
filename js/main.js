@@ -114,28 +114,45 @@
   window.addEventListener('hashchange', function () { setTimeout(revealInView, 60); });
   window.addEventListener('scroll', revealInView, { passive: true });
 
-  /* ---------- Défilement fluide des ancres SANS laisser le "#" dans l'URL ----------
-     Un lien #section déclenche normalement l'ajout de "#section" dans la barre
-     d'adresse. On intercepte le clic : on défile en douceur vers la cible
-     (l'offset d'en-tête est géré par scroll-margin-top en CSS), puis on nettoie
-     l'URL avec replaceState. Les liens profonds (ouvrir stnt-togo.org/#mission
-     directement) continuent de fonctionner : seul le clic interne retire le #. */
+  /* ---------- Défilement fluide + URL propre « /section » (sans #) ----------
+     Les liens du menu pointent vers #section. On intercepte le clic : on défile
+     en douceur vers la cible (l'offset d'en-tête est géré par scroll-margin-top
+     en CSS), puis on réécrit l'URL en « /section » (sans #) via replaceState.
+     L'accès direct à /section est servi par index.html grâce aux redirections
+     Netlify (voir netlify.toml) ; scrollToPathSection() positionne alors la page.
+     L'accueil reste « / ». */
+  var SECTION_HOME = 'accueil';
+  function pathForId(id) { return (!id || id === SECTION_HOME) ? '/' : '/' + id; }
+
   document.addEventListener('click', function (e) {
     var node = e.target;
     var a = (node && node.closest) ? node.closest('a[href^="#"]') : null;
     if (!a) return;
     var href = a.getAttribute('href');
     if (!href || href === '#') return;              // rien à viser
-    var target = document.getElementById(href.slice(1));
+    var id = href.slice(1);
+    var target = document.getElementById(id);
     if (!target) return;                            // ancre inconnue : comportement natif
     e.preventDefault();
     if (nav) nav.classList.remove('open');          // ferme le menu mobile
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (window.history && history.replaceState) {
-      history.replaceState(null, '', location.pathname + location.search);
+      history.replaceState(null, '', pathForId(id) + location.search);
     }
     setTimeout(revealInView, 60);                    // révèle les sections traversées
   });
+
+  // Accès direct ou rafraîchissement sur « /section » : positionner la page
+  // (index.html est servi par la redirection Netlify, sans défilement natif).
+  function scrollToPathSection() {
+    var slug = location.pathname.replace(/^\/+/, '').replace(/\.html$/, '');
+    if (!slug || slug === 'index') return;
+    var el = document.getElementById(slug);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'auto', block: 'start' });
+    setTimeout(function () { el.scrollIntoView({ behavior: 'auto', block: 'start' }); revealInView(); }, 80);
+  }
+  window.addEventListener('load', scrollToPathSection);
 
   /* ---------- Header au défilement + lien de navigation actif ---------- */
   var header = document.querySelector('.header');

@@ -3,6 +3,43 @@
   publish = "."
   command = ""
 
+# URL propres des sections de l'accueil : /mission, /bureau, etc.
+# Ces chemins n'ont pas de fichier dédié : on sert index.html (réécriture 200,
+# l'URL reste /section) et le script positionne la page sur la bonne section.
+# Les vrais fichiers (.html) sont servis en priorité, donc non affectés.
+[[redirects]]
+  from = "/mission"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/solidarite"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/bureau"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/faq"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/contact"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/adhesion"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/don"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/donateurs"
+  to = "/index.html"
+  status = 200
+
 # En-têtes de sécurité
 [[headers]]
   for = "/*"
