@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Politique de confidentialité · STNT</title>
+  <meta name="description" content="Politique de confidentialité et de protection des données personnelles du STNT, conforme à la loi togolaise n° 2019-014." />
+  <meta name="theme-color" content="#0B1E3F" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="header scrolled">
+    <div class="container header__inner">
+      <a href="index.html" class="brand"><img src="assets/logo-stnt.png" alt="STNT" class="brand__img" /></a>
+      <a href="index.html" class="btn btn--outline">← Retour au site</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="section__tag">Protection des données</span>
+      <h1>Politique de confidentialité</h1>
+      <p>Comment le STNT collecte, utilise et protège vos données personnelles, dans le respect de la <a href="loi-2019-014.html">loi n° 2019-014</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="card legal">
+
+        <h2>1. Responsable du traitement</h2>
+        <p>
+          Le responsable du traitement des données est le
+          <strong>Syndicat des Travailleurs du Numérique du Togo (STNT)</strong>, dont le siège est à Lomé (Togo).
+          Contact : <a href="mailto:webmaster@stnt-togo.org">webmaster@stnt-togo.org</a>.
+        </p>
+
+        <h2>2. Données collectées</h2>
+        <p>Selon les démarches effectuées, le STNT peut collecter :</p>
+        <ul class="legal__list">
+          <li><strong>Identité et contact :</strong> nom, prénom, email, téléphone, région.</li>
+          <li><strong>Adhésion :</strong> profession / spécialité, type d'adhésion, statut de validation, photo éventuelle.</li>
+          <li><strong>Paiements :</strong> type (adhésion, cotisation, don), montant, canal (mobile money), statut et horodatage. <em>Aucune donnée bancaire complète n'est stockée par le STNT : les paiements sont traités par le prestataire de paiement.</em></li>
+          <li><strong>Vie syndicale :</strong> participation aux assemblées générales et émargement de vote (le bulletin reste secret et dissocié de l'identité).</li>
+          <li><strong>Données techniques :</strong> données strictement nécessaires au fonctionnement et à la sécurité du service.</li>
+        </ul>
+
+        <h2>3. Finalités</h2>
+        <ul class="legal__list">
+          <li>Gérer les adhésions et le fichier des membres.</li>
+          <li>Encaisser les cotisations et dons, et en assurer le suivi.</li>
+          <li>Organiser les assemblées générales et les scrutins.</li>
+          <li>Donner accès à la bibliothèque documentaire réservée.</li>
+          <li>Communiquer avec les membres (informations syndicales).</li>
+        </ul>
+
+        <h2>4. Base légale et consentement</h2>
+        <p>
+          Les traitements reposent sur le <strong>consentement explicite</strong> de la personne (recueilli lors de
+          l'adhésion), sur l'exécution des relations entre le syndicat et ses membres, et sur les obligations légales
+          applicables. Le consentement peut être retiré à tout moment, sans effet rétroactif.
+        </p>
+
+        <h2>5. Destinataires</h2>
+        <p>
+          Les données ne sont accessibles qu'aux personnes habilitées du bureau (Secrétaire Général, Trésorier,
+          Secrétariat) et aux prestataires techniques strictement nécessaires :
+        </p>
+        <ul class="legal__list">
+          <li><strong>Supabase</strong> — hébergement de la base de données, authentification et stockage.</li>
+          <li><strong>Prestataire de paiement</strong> (mobile money) — traitement des transactions.</li>
+        </ul>
+        <p>Les données ne sont ni vendues ni cédées à des tiers à des fins commerciales.</p>
+
+        <h2>6. Sécurité</h2>
+        <ul class="legal__list">
+          <li>Règles d'accès <strong>Row Level Security (RLS)</strong> sur toutes les tables sensibles.</li>
+          <li>Accès aux données sensibles uniquement via des fonctions serveur sécurisées.</li>
+          <li>Secrets (jetons de paiement, codes d'accès) conservés côté serveur, jamais exposés dans le navigateur.</li>
+          <li><strong>HTTPS</strong> sur l'ensemble du site.</li>
+          <li><strong>Secret du vote</strong> garanti par la séparation de l'émargement et du bulletin.</li>
+        </ul>
+
+        <h2>7. Durée de conservation</h2>
+        <p>
+          Les données des membres sont conservées pendant la durée de l'adhésion et, au-delà, pendant la durée
+          nécessaire au respect des obligations légales et comptables.
+          <span class="legal__todo">[À compléter : durées précises de conservation par catégorie]</span>
+        </p>
+
+        <h2>8. Vos droits</h2>
+        <p>
+          Conformément à la <a href="loi-2019-014.html">loi n° 2019-014</a>, vous disposez d'un droit d'accès,
+          de rectification, d'opposition, d'effacement et de retrait du consentement sur vos données.
+          Pour les exercer, écrivez à <a href="mailto:webmaster@stnt-togo.org">webmaster@stnt-togo.org</a>
+          en précisant votre demande. Une réponse vous sera apportée dans les meilleurs délais.
+        </p>
+
+        <h2>9. Cartographie anonymisée</h2>
+        <p>
+          La carte de présence par région affichée publiquement utilise des <strong>données anonymisées</strong> :
+          elle n'identifie aucun membre et ne révèle aucune donnée individuelle.
+        </p>
+
+        <h2>10. Modifications</h2>
+        <p>
+          La présente politique peut être mise à jour. Toute modification substantielle sera signalée aux membres.
+        </p>
+
+        <p class="legal__maj"><em>Dernière mise à jour : <span class="legal__todo">[À compléter : date]</span>.</em></p>
+      </article>
+
+      <nav class="legal__nav" aria-label="Pages légales">
+        <a href="mentions-legales.html" class="btn btn--outline">Mentions légales</a>
+        <a href="confidentialite.html" class="btn btn--outline" aria-current="page">Politique de confidentialité</a>
+        <a href="loi-2019-014.html" class="btn btn--outline">Loi n° 2019-014</a>
+      </nav>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <p>&copy; 2026 STNT — Syndicat des Travailleurs du Numérique du Togo.</p>
+        <p class="footer__sign">Webmaster : <strong>Ing. BODJONA Bataka Pignanti</strong> · webmaster@stnt-togo.org</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

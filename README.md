@@ -1,55 +1,116 @@
 # Site STNT — Syndicat des Travailleurs du Numérique du Togo
 
-Site web institutionnel du STNT. **Phase 1** : site public statique (vitrine + maquettes d'interface), prêt à déployer.
+Plateforme web institutionnelle et syndicale du **STNT** : site vitrine **+ back-office réel**
+(adhésions, paiements, vote des AG, AG en direct, bibliothèque et galerie).
+Socle statique (HTML / CSS / JS, sans framework) **branché sur un backend Supabase**
+(PostgreSQL + RLS + Edge Functions).
 
-## Contenu livré (Phase 1)
+- **Site en ligne** : https://stnt-togo.org
+- **Dépôt** : `dgtecsarlu/stnt-togo`
+- **Document de référence** : [`CAHIER-DES-CHARGES.md`](CAHIER-DES-CHARGES.md) (architecture + feuille de route)
 
-| Fichier | Rôle |
-|---------|------|
-| `index.html` | Page unique : hero, mission, mot du SG, bureau national (10 membres), adhésion, cartographie, donateurs, contact |
-| `css/styles.css` | Charte graphique complète (bleu nuit/cobalt + vert émeraude + gris acier), responsive |
-| `js/main.js` | Menu mobile, compteurs animés, cartographie Leaflet du Togo, formulaires (démo), bureau généré dynamiquement |
-| `assets/favicon.svg` | Logo / favicon vectoriel |
-| `CAHIER-DES-CHARGES.md` | Spécifications de la plateforme complète (Phase 2) pour un développeur |
+> ⚠️ Ce README décrit l'état **réel** de la plateforme. Le détail technique de chaque brique
+> (paiements, vote, bibliothèque, visio) se trouve dans les fichiers dédiés listés plus bas.
 
-## Comment voir le site
+---
 
-Ouvrir `index.html` dans un navigateur. Aucune installation, aucun build. Une connexion internet est requise (polices Google + carte Leaflet via CDN).
+## Pages du site
 
-## Ce qui est en maquette (front-end uniquement)
+| Page | Rôle |
+|------|------|
+| `index.html` | Accueil : hero, mission, mot du SG, bureau national, adhésion, cartographie, donateurs, contact |
+| `formations.html` | Académie syndicale du numérique (3 parcours) |
+| `galerie.html` | Galerie des activités (photos / vidéos) |
+| `bibliotheque.html` | Bibliothèque documentaire privée (accès par code) |
+| `live.html` | Assemblée Générale **en direct** (Jitsi embarqué) |
+| `vote.html` | Vote des résolutions d'AG (espace membre) |
+| `vote-bureau.html` | Console de gestion des scrutins (bureau) |
+| `paiement-retour.html` | Page de retour après paiement |
+| `diffusion.html` | Diffusion en direct (flux HLS, grande échelle) |
+| `mentions-legales.html` · `confidentialite.html` · `loi-2019-014.html` | Pages légales |
+| `admin/` | Console d'administration Swagger (pilotage des Edge Functions) |
 
-Ces éléments ont une interface mais **aucun backend** branché pour l'instant :
+---
 
-- Cartographie : données de densité par région **fictives** (anonymisées)
-- Bureau National : noms en `[Nom à renseigner]`
-- Formulaire de contact : non relié à une boîte mail
+## Architecture
 
-## Ce qui est connecté (backend Supabase)
+| Brique | Choix |
+|--------|-------|
+| Frontend | Site statique **HTML / CSS / JS** (sans build), thème sombre bleu |
+| Backend / Base / Auth / Storage | **Supabase** (PostgreSQL + RLS) + **Edge Functions** (Deno / TypeScript) |
+| Authentification membres | **Supabase Auth** (email + mot de passe) |
+| Paiement | **PayGate Global** — mobile money (Mixx By Yas & Flooz) |
+| AG en direct | **Jitsi** embarqué (`live.html`) ; diffusion HLS prévue pour la grande échelle |
+| Vote des AG | Scrutins à bulletin secret, quorum et majorité (Edge Functions) |
+| Cartographie | **Leaflet.js** (densité par région, anonymisée) |
+| Bibliothèque | Bucket **privé** Supabase + lien signé temporaire (code d'accès) |
+| Déploiement | **Netlify** (`netlify.toml`, déploiement continu sur `git push`) ; image **Docker/nginx** fournie pour l'auto-hébergement |
 
-- **Adhésion + paiement** : frais d'adhésion réglés par **Mixx By Yas / Flooz / carte bancaire** via CinetPay
-- **Cotisation** : renouvellement en ligne (bloc « Déjà adhérent ? »)
-- **Dons** : caisse de solidarité, montants libres ou suggérés, paiement par mobile money ou carte
-- **Bibliothèque** privée (code d'accès) et **Galerie** publique
+---
 
-> Mise en service des paiements : voir [`supabase/PAIEMENTS.md`](supabase/PAIEMENTS.md).
+## Ce qui est connecté (backend réel)
 
-## Personnalisation rapide
+- **Adhésion** : nouvel adhérent (avec paiement des frais) et ancien membre (mise à jour **sans repayer**).
+- **Validation par le Secrétaire Général** : chaque inscription est `en_attente` jusqu'à validation.
+- **Paiements** : adhésion, cotisation et dons via PayGate (journal complet en base, RLS verrouillée).
+- **Vote des AG** : scrutins créés/ouverts/clos par le bureau, **bulletin secret**, une voix par membre.
+- **AG en direct** : salle Jitsi embarquée dans le site.
+- **Bibliothèque** privée (code d'accès) et **galerie** publique.
 
-- **Noms du bureau** : éditer le tableau `bureau` en haut de `js/main.js`
-- **Couleurs** : variables CSS en haut de `css/styles.css` (`:root`)
-- **Textes** : directement dans `index.html`
-- **Coordonnées** : section `#contact` et footer de `index.html`
+## Ce qui reste en maquette / à renseigner (front)
 
-## Déploiement
+- **Bureau national & délégués régionaux** : noms en `[Nom à renseigner]` (`js/main.js`, `index.html`).
+- **Réseaux sociaux** : liens en `href="#"` dans le pied de page de `index.html` (à remplacer par les vraies URLs).
+- **Pages légales** : structure en place, champs `[À compléter]` à renseigner par le bureau
+  (siège, récépissé, hébergeur, dates, autorité de protection des données).
+- **Formulaire de contact** : non relié à une boîte mail.
+- **Cartographie** : densités par région **anonymisées** (illustratives).
 
-Le site est en ligne sur Netlify avec déploiement continu :
-- **Site live** : https://stnt-togo.netlify.app
-- **Dépôt** : `dgtecsarlu/stnt-togo` (branche `main`) — chaque `git push` redéploie automatiquement
-- **Domaine** `stnt-togo.org` : acquis chez Gandi, à brancher au site (DNS Gandi → Netlify) + SSL automatique
+---
 
-## Phase 2 (plateforme complète)
+## Mise en service (à faire par le bureau)
 
-Voir `CAHIER-DES-CHARGES.md` : backend Supabase, paiements Paygate.tg + Stripe, biométrie, SIG temps réel, visioconférence Jitsi, dashboard SG avec RBAC et logs d'audit, conformité Loi 2019-014. Chantier estimé à ~8 semaines.
+1. **Paiements PayGate** — passer des clés *sandbox* aux clés *live*, redéployer les fonctions,
+   et renseigner l'**URL de notification** dans le tableau de bord PayGate. Voir [`supabase/PAIEMENTS.md`](supabase/PAIEMENTS.md).
+2. **Vote / AG** — provider Email actif + Edge Functions déployées + code bureau. Voir [`supabase/VOTE-AG.md`](supabase/VOTE-AG.md).
+3. **AG en direct** — fixer la salle et la date dans `js/jitsi-config.js` avant chaque AG.
+   Pour la grande échelle (500+), auto-héberger Jitsi + HLS. Voir [`INFRA-VISIO-AG.md`](INFRA-VISIO-AG.md).
+4. **Liste électorale** — importer le fichier des membres (emails). Outil : [`scripts/export-membres.py`](scripts/export-membres.py).
+
+---
+
+## Configuration (fichiers front)
+
+| Fichier | Contenu |
+|---------|---------|
+| `js/supabase-config.js` | URL + clé publique Supabase (la clé anon est **publique** ; sécurité assurée par RLS) |
+| `js/paiement-config.js` | Montants officiels (adhésion, cotisation, dons suggérés) |
+| `js/jitsi-config.js` | Serveur, salle, date de l'AG en direct |
+| `js/diffusion-config.js` | URL du flux HLS (diffusion grande échelle) |
+
+Personnalisation rapide : **noms du bureau** → `js/main.js` · **couleurs** → `:root` de `css/styles.css`
+· **textes** → directement dans le HTML · **coordonnées** → section `#contact` et pied de page.
+
+---
+
+## Documentation technique
+
+- [`CAHIER-DES-CHARGES.md`](CAHIER-DES-CHARGES.md) — architecture livrée (V1) + feuille de route (V2)
+- [`INFRA-VISIO-AG.md`](INFRA-VISIO-AG.md) — infra visio souveraine (Jitsi auto-hébergé + HLS)
+- [`supabase/README.md`](supabase/README.md) — base, schémas et Edge Functions
+- [`supabase/PAIEMENTS.md`](supabase/PAIEMENTS.md) — mise en service des paiements
+- [`supabase/VOTE-AG.md`](supabase/VOTE-AG.md) — déploiement du vote des AG
+- [`supabase/BIBLIOTHEQUE-GALERIE.md`](supabase/BIBLIOTHEQUE-GALERIE.md) — bibliothèque et galerie
+
+---
+
+## Sécurité et conformité
+
+- **Row Level Security (RLS)** sur toutes les tables sensibles ; accès via Edge Functions (clé service côté serveur).
+- **Secrets serveur uniquement** (jeton PayGate, codes d'accès) : jamais dans le dépôt ni le navigateur.
+- **Secret du vote** garanti par la séparation émargement / bulletin.
+- **HTTPS** partout.
+- **Loi n° 2019-014** : consentement explicite, cartographie anonymisée, validation humaine (SG) des inscriptions.
 
 ---
 
