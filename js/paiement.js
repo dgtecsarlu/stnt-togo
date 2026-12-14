@@ -36,7 +36,7 @@
     }
     if (btn) { btn.disabled = true; btn.dataset.lbl = btn.textContent; btn.textContent = 'Redirection vers le paiement…'; }
 
-    payload.retour_url = window.location.origin + '/paiement-retour.html';
+    payload.retour_url = window.location.origin + '/paiement-retour';
 
     fetch(cfg.url + '/functions/v1/paiement-init', {
       method: 'POST',

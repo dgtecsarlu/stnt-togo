@@ -53,7 +53,7 @@
         space.hidden = true;
         authBox.hidden = false;
         authBox.innerHTML = '<div class="card"><p class="form__note">' +
-          escapeHtml(err) + '</p><p><a class="btn btn--outline" href="index.html">Retour au site</a></p></div>';
+          escapeHtml(err) + '</p><p><a class="btn btn--outline" href="/">Retour au site</a></p></div>';
         return;
       }
       var nom = (data.membre && data.membre.nom) || 'membre';

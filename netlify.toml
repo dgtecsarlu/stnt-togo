@@ -40,6 +40,125 @@
   to = "/index.html"
   status = 200
 
+# URL propres des pages : sert /page (sans .html) et redirige /page.html -> /page.
+# force = true sur le .html pour nettoyer l'URL même si le fichier existe ;
+# la réécriture 200 sert ensuite le fichier sans boucle.
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/galerie.html"
+  to = "/galerie"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/galerie"
+  to = "/galerie.html"
+  status = 200
+
+[[redirects]]
+  from = "/bibliotheque.html"
+  to = "/bibliotheque"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/bibliotheque"
+  to = "/bibliotheque.html"
+  status = 200
+
+[[redirects]]
+  from = "/formations.html"
+  to = "/formations"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/formations"
+  to = "/formations.html"
+  status = 200
+
+[[redirects]]
+  from = "/live.html"
+  to = "/live"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/live"
+  to = "/live.html"
+  status = 200
+
+[[redirects]]
+  from = "/vote.html"
+  to = "/vote"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/vote"
+  to = "/vote.html"
+  status = 200
+
+[[redirects]]
+  from = "/vote-bureau.html"
+  to = "/vote-bureau"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/vote-bureau"
+  to = "/vote-bureau.html"
+  status = 200
+
+[[redirects]]
+  from = "/diffusion.html"
+  to = "/diffusion"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/diffusion"
+  to = "/diffusion.html"
+  status = 200
+
+[[redirects]]
+  from = "/paiement-retour.html"
+  to = "/paiement-retour"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/paiement-retour"
+  to = "/paiement-retour.html"
+  status = 200
+
+[[redirects]]
+  from = "/mentions-legales.html"
+  to = "/mentions-legales"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/mentions-legales"
+  to = "/mentions-legales.html"
+  status = 200
+
+[[redirects]]
+  from = "/confidentialite.html"
+  to = "/confidentialite"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/confidentialite"
+  to = "/confidentialite.html"
+  status = 200
+
+[[redirects]]
+  from = "/loi-2019-014.html"
+  to = "/loi-2019-014"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/loi-2019-014"
+  to = "/loi-2019-014.html"
+  status = 200
+
 # En-têtes de sécurité
 [[headers]]
   for = "/*"
