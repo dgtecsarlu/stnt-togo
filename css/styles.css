@@ -601,6 +601,12 @@ html { scrollbar-color: #20406a #081826; scrollbar-width: thin; }
   color: #fff; background: var(--cobalt); border-color: var(--cobalt);
   transform: translateY(-2px); box-shadow: 0 8px 18px rgba(37,99,235,0.35);
 }
+/* Réseau pas encore ouvert : icône grisée, non cliquable (en attente d'URL) */
+.social--disabled { opacity: 0.4; cursor: not-allowed; }
+.social--disabled:hover {
+  color: #cfe0ee; background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.12); transform: none; box-shadow: none;
+}
 
 /* ============================================================
    VOTE DES AG (espace membre + console bureau)
