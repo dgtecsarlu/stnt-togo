@@ -114,6 +114,29 @@
   window.addEventListener('hashchange', function () { setTimeout(revealInView, 60); });
   window.addEventListener('scroll', revealInView, { passive: true });
 
+  /* ---------- Défilement fluide des ancres SANS laisser le "#" dans l'URL ----------
+     Un lien #section déclenche normalement l'ajout de "#section" dans la barre
+     d'adresse. On intercepte le clic : on défile en douceur vers la cible
+     (l'offset d'en-tête est géré par scroll-margin-top en CSS), puis on nettoie
+     l'URL avec replaceState. Les liens profonds (ouvrir stnt-togo.org/#mission
+     directement) continuent de fonctionner : seul le clic interne retire le #. */
+  document.addEventListener('click', function (e) {
+    var node = e.target;
+    var a = (node && node.closest) ? node.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (!href || href === '#') return;              // rien à viser
+    var target = document.getElementById(href.slice(1));
+    if (!target) return;                            // ancre inconnue : comportement natif
+    e.preventDefault();
+    if (nav) nav.classList.remove('open');          // ferme le menu mobile
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (window.history && history.replaceState) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    setTimeout(revealInView, 60);                    // révèle les sections traversées
+  });
+
   /* ---------- Header au défilement + lien de navigation actif ---------- */
   var header = document.querySelector('.header');
   var navLinks = nav ? [].slice.call(nav.querySelectorAll('a[href^="#"]:not(.btn)')) : [];
